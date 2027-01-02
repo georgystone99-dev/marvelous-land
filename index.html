@@ -9,31 +9,35 @@
 <body>
 <main>
   <section id="accueil" class="ecran" hidden>
-    <img src="accueil.jpg" alt="Bienvenue dans Marvelous Land">
-    <button id="case" style="--x:20.9;--y:84.1;--w:4.8;--h:2.5" role="checkbox" aria-checked="false" aria-label="J'accepte les conditions"></button>
-    <button id="cgu" style="--x:40.6;--y:84.4;--w:37.8;--h:2.2" aria-label="Lire les conditions"></button>
-    <button id="commencer" style="--x:19.8;--y:88.2;--w:60.2;--h:5.6" aria-label="Commencer l'aventure"></button>
+    <img id="imgAccueil" src="accueil.jpg" alt="Marvelous Land">
+    <div id="langues">
+      <button id="fr" aria-label="Français"><svg viewBox="0 0 3 2"><path fill="#fff" d="M0 0h3v2H0z"/><path fill="#0055a4" d="M0 0h1v2H0z"/><path fill="#ef4135" d="M2 0h1v2H2z"/></svg>FR</button>
+      <button id="en" aria-label="English"><svg viewBox="0 0 60 40"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>EN</button>
+    </div>
+    <button id="case" class="zone" style="--x:20.9;--y:84.1;--w:4.8;--h:2.5" role="checkbox" aria-checked="false" aria-label="Accepter / Accept"></button>
+    <button id="cgu" class="zone" style="--x:40.6;--y:84.4;--w:37.8;--h:2.2" aria-label="Conditions / Terms"></button>
+    <button id="commencer" class="zone" style="--x:19.8;--y:88.2;--w:60.2;--h:5.6" aria-label="Commencer / Start"></button>
   </section>
 
   <section id="profil" class="ecran" hidden>
-    <img id="imgProfil" src="profil.jpg" alt="Créez votre profil">
-    <input id="pseudo" style="--x:27.8;--y:51.3;--w:56.8;--h:4.5" maxlength="20" aria-label="Pseudo" placeholder="Entrez votre pseudo...">
-    <button id="fr" class="langue" style="--x:57.8;--y:60.5;--w:11;--h:3.7" aria-label="Français"></button>
-    <button id="en" class="langue" style="--x:72.1;--y:60.5;--w:12;--h:3.7" aria-label="English"></button>
-    <input id="email" type="email" style="--x:26;--y:72.3;--w:59;--h:4.3" aria-label="E-mail" placeholder="Entrez votre e-mail...">
-    <button id="continuer" style="--x:23.8;--y:79.6;--w:51.9;--h:9.3" aria-label="Continuer"></button>
+    <img id="imgProfil" src="profil.jpg" alt="Profil / Profile">
+    <input id="pseudo" class="zone" style="--x:27.8;--y:51.3;--w:56.8;--h:4.5" maxlength="20" aria-label="Pseudo">
+    <label id="rond" class="zone" style="--x:68.8;--y:57.9;--w:15.3;--h:8.6" aria-label="Photo"><input id="photo" type="file" accept="image/*"></label>
+    <input id="email" class="zone" type="email" style="--x:26;--y:72.3;--w:59;--h:4.3" aria-label="E-mail">
+    <button id="continuer" class="zone" style="--x:23.8;--y:79.6;--w:51.9;--h:9.3" aria-label="Continuer / Continue"></button>
   </section>
 
   <section id="suite" hidden>
+    <div id="avatar"></div>
     <h1 id="salut"></h1>
     <p id="bientot"></p>
   </section>
 </main>
 <p id="message" role="status"></p>
 <dialog id="conditions">
-  <h2>Conditions Générales d'Utilisation</h2>
-  <p>Texte provisoire. Votre pseudo et votre e-mail restent enregistrés sur votre téléphone uniquement.</p>
-  <form method="dialog"><button>Fermer</button></form>
+  <h2 id="titreCgu"></h2>
+  <p id="texteCgu"></p>
+  <form method="dialog"><button>OK</button></form>
 </dialog>
 <script src="app.js"></script>
 </body>
