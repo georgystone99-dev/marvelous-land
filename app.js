@@ -35,10 +35,10 @@ function choisir(l) {
   $('email').placeholder = textes[l].email;
   $('fr').setAttribute('aria-pressed', l === 'fr');
   $('en').setAttribute('aria-pressed', l === 'en');
-  // Image anglaise : profil-en.png (si absente, on garde la française)
+  // Image anglaise : profil-en.jpg (si absente, on garde la française)
   const img = $('imgProfil');
-  img.onerror = () => { img.onerror = null; img.src = 'profil.png'; };
-  img.src = l === 'en' ? 'profil-en.png' : 'profil.png';
+  img.onerror = () => { img.onerror = null; img.src = 'profil.jpg'; };
+  img.src = l === 'en' ? 'profil-en.jpg' : 'profil.jpg';
 }
 
 $('case').onclick = () => $('case').setAttribute('aria-checked', $('case').getAttribute('aria-checked') !== 'true');
